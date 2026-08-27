@@ -1,45 +1,49 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+// TH1 | 23686861 | LE THI NGOC DUNG | #STAMP
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import React from 'react';
+import {
+  StatusBar,
+} from 'react-native';
+
 import {
   SafeAreaProvider,
-  useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+// THAY ĐỔI 1: Thay '@screens/HomeScreen' bằng đường dẫn thực tế (ví dụ: './src/screens/HomeScreen')
+import HomeScreen from './src/screens/HomeScreen';
+
+// THAY ĐỔI 2: Thay '@contexts/ThemeContext' bằng đường dẫn thực tế (ví dụ: './src/contexts/ThemeContext')
+import {
+  ThemeProvider,
+  useTheme,
+} from './src/contexts/ThemeContext';
+
+function AppContent() {
+  const { mode } = useTheme();
 
   return (
+    <>
+      <StatusBar
+        barStyle={
+          mode === 'dark'
+            ? 'light-content'
+            : 'dark-content'
+        }
+      />
+
+      <HomeScreen />
+    </>
+  );
+}
+
+function App() {
+  return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <ThemeProvider>
+        <AppContent />
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
